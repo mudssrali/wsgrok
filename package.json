@@ -1,6 +1,6 @@
 {
   "name": "wsgrok",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "WebSocket API wrapper for creating and managing WebSocket connections",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -9,13 +9,13 @@
   ],
   "scripts": {
     "build": "tsc",
-    "test": "",
+    "test": "npm run build && node --test --test-concurrency=1 tests/*.test.js",
     "prepare": "npm run build",
     "prepublishOnly": "npm test"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mudssrali/wsgrok"
+    "url": "git+https://github.com/mudssrali/wsgrok.git"
   },
   "keywords": [
     "websocket",
@@ -32,7 +32,8 @@
   },
   "homepage": "https://github.com/mudssrali/wsgrok#readme",
   "devDependencies": {
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "ws": "^8.23.2"
   },
   "dependencies": {
     "uuid": "^11.0.5"
